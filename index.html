@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>22대 자치회장단 후보 공약 안내</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+      color: #0f172a;
+      background: #0f172a;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .page { min-height: 100vh; }
+    .hidden { display: none !important; }
+
+    .hero {
+      min-height: 100vh;
+      padding: 32px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top left, #fb7185 0, #f97316 28%, #0f172a 64%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,.18);
+      border-radius: 50%;
+      filter: blur(60px);
+      left: -80px;
+      top: 60px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      background: rgba(244,114,182,.20);
+      border-radius: 50%;
+      filter: blur(70px);
+      right: -120px;
+      bottom: -80px;
+    }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .center { text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 8px 13px;
+      background: white;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .dark-badge { background: #0f172a; color: white; }
+    .rose-badge { background: #fb7185; color: white; }
+    .soft-badge { background: #ffe4e6; color: #be123c; }
+    h1 {
+      margin: 22px auto 0;
+      max-width: 900px;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.03;
+      letter-spacing: -0.06em;
+      font-weight: 1000;
+    }
+    .lead {
+      margin: 22px auto 0;
+      max-width: 680px;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.8;
+      color: rgba(255,255,255,.82);
+      font-weight: 650;
+    }
+
+    .choice-grid {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .choice-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .hero { padding: 48px 40px; }
+    }
+    .choice-card {
+      min-height: 360px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 34px;
+      padding: 28px;
+      text-align: left;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .choice-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 70px rgba(255,255,255,.18);
+    }
+    .choice-one { background: white; color: #0f172a; }
+    .choice-two { background: rgba(15,23,42,.82); color: white; backdrop-filter: blur(10px); }
+    .choice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .choice-one .icon-box { background: #0f172a; color: white; }
+    .choice-two .icon-box { background: white; color: #0f172a; }
+    .choice-card h2 {
+      margin: 32px 0 0;
+      font-size: clamp(29px, 4vw, 43px);
+      line-height: 1.12;
+      letter-spacing: -0.05em;
+      font-weight: 1000;
+    }
+    .choice-card p {
+      margin: 20px 0 0;
+      font-size: 16px;
+      line-height: 1.75;
+      font-weight: 650;
+    }
+    .choice-one p { color: #475569; }
+    .choice-two p { color: rgba(255,255,255,.72); }
+    .link-row {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 1000;
+      color: #e11d48;
+    }
+    .choice-two .link-row { color: #fecdd3; }
+    .note {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.78);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.65;
+      backdrop-filter: blur(10px);
+    }
+
+    .site-section {
+      background: white;
+      padding: 70px 20px;
+    }
+    .site-section.alt { background: #f1f5f9; }
+    .site-section.dark {
+      background: linear-gradient(135deg, #f43f5e, #f97316, #0f172a);
+      color: white;
+      text-align: center;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15,23,42,.86);
+      color: white;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .top-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .nav-title {
+      font-weight: 1000;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .back-btn, .primary-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-weight: 1000;
+      cursor: pointer;
+      background: white;
+      color: #0f172a;
+    }
+    .landing {
+      color: white;
+      background: radial-gradient(circle at top left, #fb7185 0, #f97316 28%, #0f172a 62%);
+      padding: 78px 20px 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .landing-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+    @media (min-width: 850px) {
+      .landing-grid { grid-template-columns: 1.1fr .9fr; gap: 48px; }
+    }
+    .landing h1 { margin-left: 0; margin-right: 0; }
+    .landing .lead { margin-left: 0; margin-right: 0; }
+    .team-card {
+      background: rgba(255,255,255,.96);
+      color: #0f172a;
+      border-radius: 34px;
+      padding: 26px;
+      box-shadow: 0 28px 80px rgba(0,0,0,.25);
+    }
+    .team-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .team-person {
+      padding: 16px;
+      border-radius: 22px;
+      background: #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .team-person small { color: #64748b; font-weight: 900; }
+    .team-person strong { display: block; font-size: 20px; margin-top: 3px; }
+    .message {
+      margin-top: 20px;
+      border-radius: 22px;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+      font-size: 18px;
+      font-weight: 1000;
+      line-height: 1.55;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    }
+    .stat {
+      background: #f1f5f9;
+      border-radius: 24px;
+      padding: 25px 16px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 38px;
+      letter-spacing: -0.04em;
+    }
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: #64748b;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+    .section-head h2 {
+      margin: 16px 0 0;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.06em;
+      font-weight: 1000;
+    }
+    .section-head p {
+      margin-top: 15px;
+      color: #64748b;
+      font-weight: 650;
+      line-height: 1.7;
+    }
+    .vision-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    @media (min-width: 800px) {
+      .vision-grid { grid-template-columns: .8fr 1.2fr; }
+    }
+    .vision-box {
+      border-radius: 30px;
+      background: linear-gradient(135deg, #f1f5f9, #fff1f2);
+      padding: 28px;
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.85;
+      font-weight: 600;
+    }
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+    }
+    .search-wrap input {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 25px rgba(15,23,42,.08);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .pledge-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 30px;
+    }
+    @media (min-width: 800px) {
+      .pledge-toolbar { flex-direction: row; align-items: end; }
+    }
+    .label-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 1000;
+      margin: 36px 0 18px;
+    }
+    .pledge-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 760px) {
+      .pledge-grid.two { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1000px) {
+      .pledge-grid.three { grid-template-columns: repeat(3, 1fr); }
+    }
+    .pledge-card {
+      height: 100%;
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(15,23,42,.10);
+    }
+    .pledge-head {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .pledge-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: #0f172a;
+      color: white;
+      font-size: 25px;
+    }
+    .pledge-card h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      font-weight: 1000;
+    }
+    .highlight {
+      margin: 16px 0;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #fff1f2, #fff7ed);
+      padding: 14px;
+      color: #be123c;
+      font-weight: 1000;
+      font-size: 14px;
+    }
+    .pledge-part {
+      margin-top: 14px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 620;
+    }
+    .pledge-part strong {
+      display: block;
+      color: #0f172a;
+      font-weight: 1000;
+      margin-bottom: 4px;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 800px) {
+      .timeline { grid-template-columns: repeat(4, 1fr); }
+    }
+    .time-card {
+      border-radius: 28px;
+      background: #0f172a;
+      color: white;
+      padding: 25px;
+    }
+    .time-card .step {
+      font-size: 48px;
+      font-weight: 1000;
+      color: #fb7185;
+      letter-spacing: -0.06em;
+    }
+    .time-card h3 { font-size: 20px; margin: 20px 0 0; }
+    .time-card p {
+      margin: 12px 0 0;
+      color: rgba(255,255,255,.70);
+      line-height: 1.7;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .final-title {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -0.06em;
+      font-weight: 1000;
+      margin: 18px auto 0;
+      max-width: 900px;
+    }
+    .final-text {
+      margin: 22px auto 0;
+      max-width: 760px;
+      color: rgba(255,255,255,.84);
+      line-height: 1.85;
+      font-size: 18px;
+      font-weight: 650;
+    }
+
+    @media (max-width: 480px) {
+      .choice-card { min-height: auto; padding: 23px; border-radius: 28px; }
+      .choice-card h2 { margin-top: 24px; }
+      .icon-box { width: 54px; height: 54px; font-size: 25px; border-radius: 19px; }
+      .landing { padding-top: 52px; }
+      .team-card { padding: 20px; border-radius: 28px; }
+      .site-section { padding: 55px 18px; }
+      .pledge-card { padding: 20px; border-radius: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="entrance" class="page">
+    <section class="hero">
+      <div class="container">
+        <div class="center">
+          <span class="badge">22대 자치회장단 후보 공약 안내</span>
+          <h1>보고 싶은 공약 화면을 선택해주세요.</h1>
+          <p class="lead">빠르게 핵심만 보고 싶다면 1번, 모든 세부 계획을 문서로 확인하고 싶다면 2번을 선택하면 됩니다.</p>
+        </div>
+
+        <div class="choice-grid">
+          <button class="choice-card choice-one" onclick="openPledgeSite()">
+            <div>
+              <div class="choice-top">
+                <div class="icon-box">👁</div>
+                <span class="badge soft-badge">1번</span>
+              </div>
+              <h2>공약이 한눈에 보이는 사이트 바로가기</h2>
+              <p>핵심 공약과 생활 밀착 공약을 카드 형태로 정리한 화면입니다. 친구들이 휴대폰으로 보기 좋게 요약되어 있습니다.</p>
+            </div>
+            <div class="link-row">사이트 열기 →</div>
+          </button>
+
+          <button class="choice-card choice-two" onclick="openManifesto()">
+            <div>
+              <div class="choice-top">
+                <div class="icon-box">📄</div>
+                <span class="badge" style="background:rgba(255,255,255,.12); color:white;">2번</span>
+              </div>
+              <h2>공약의 상세 정보 확인하기<br>매니페스토</h2>
+              <p>공약별 문제점, 해결방안, 실현방식을 자세히 확인할 수 있는 원문 구글 문서로 이동합니다.</p>
+            </div>
+            <div class="link-row">문서 열기 ↗</div>
+          </button>
+        </div>
+
+        <div class="note">휴대폰에서는 두 선택지가 위아래 세로형으로, 패드와 노트북에서는 좌우 가로형 카드로 자동 배치됩니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="pledgeSite" class="page hidden">
+    <nav class="top-nav">
+      <div class="top-nav-inner">
+        <div class="nav-title">🏫 22대 자치회장단 후보</div>
+        <button class="back-btn" onclick="goHome()">처음으로</button>
+      </div>
+    </nav>
+
+    <section class="landing">
+      <div class="landing-grid">
+        <div>
+          <span class="badge">현실 가능성으로 승부합니다</span>
+          <h1>말보다 실행으로<br>학교의 하루를 바꾸겠습니다.</h1>
+          <p class="lead">학생들의 작은 불편을 그냥 넘기지 않고, 실제로 바꿀 수 있는 공약만 골랐습니다. 축제, 자습, 점호, 기숙사, 건의함까지 — 학교생활의 중심에서 움직이는 회장단이 되겠습니다.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:28px;">
+            <a class="primary-btn" href="#pledges">공약 보기 →</a>
+            <a class="primary-btn" href="#process" style="background:rgba(255,255,255,.12); color:white; border:1px solid rgba(255,255,255,.32);">실행 방식 보기</a>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-head">
+            <div class="icon-box" style="width:54px;height:54px;background:#f43f5e;color:white;">👥</div>
+            <div>
+              <div style="font-size:14px;font-weight:900;color:#e11d48;">TEAM</div>
+              <div style="font-size:25px;font-weight:1000;">윤현 · 김근수 · 구나윤</div>
+            </div>
+          </div>
+          <div class="team-person"><div><small>회장 후보</small><strong>윤현</strong></div><span class="badge">20313</span></div>
+          <div class="team-person"><div><small>부회장 후보</small><strong>김근수</strong></div><span class="badge">20801</span></div>
+          <div class="team-person"><div><small>부회장 후보</small><strong>구나윤</strong></div><span class="badge">10201</span></div>
+          <div class="message">학생들 위에 있는 회장단이 아니라, 학생들 사이에 있는 회장단.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section">
+      <div class="container">
+        <div class="vision-grid">
+          <div>
+            <span class="badge dark-badge">비전과 목표</span>
+            <div class="section-head"><h2>왜 출마했는가</h2></div>
+          </div>
+          <div class="vision-box">
+            <p>학교생활 속 “조금만 달라져도 좋을 텐데”라는 불편함을 실제 변화로 연결하기 위해 출마했습니다. 학생들의 목소리가 묻히지 않도록 학교와 학생 사이를 이어주는 회장단이 되고자 합니다.</p>
+            <p>지키지 못할 약속이 아니라, 언제·어떻게 실현할지 설명할 수 있는 공약만 담았습니다. 공약의 핵심은 화려한 말이 아니라 실행 가능성과 책임감입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pledges" class="site-section alt">
+      <div class="container">
+        <div class="pledge-toolbar">
+          <div class="section-head" style="margin-bottom:0;">
+            <span class="badge rose-badge">공약 실천 계획</span>
+            <h2>문제에서 실행까지 한눈에</h2>
+            <p>각 공약은 문제점, 해결방안, 실행방식으로 나누어 정리했습니다.</p>
+          </div>
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="공약 검색하기" oninput="renderPledges()" />
+          </div>
+        </div>
+
+        <div id="pledgeContent"></div>
+      </div>
+    </section>
+
+    <section id="process" class="site-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge dark-badge">실행 로드맵</span>
+          <h2>공약은 보여주고, 과정은 공개합니다.</h2>
+          <p>실행 여부를 학생들이 체감할 수 있도록 단계별로 추진하고 공개하는 구조를 목표로 합니다.</p>
+        </div>
+        <div class="timeline">
+          <div class="time-card"><div class="step">01</div><h3>의견 수렴</h3><p>학생들이 실제로 불편함을 느끼는 지점을 먼저 듣습니다.</p></div>
+          <div class="time-card"><div class="step">02</div><h3>선생님 협의</h3><p>실행 가능성을 기준으로 조정하고 학교 운영과 충돌하지 않게 설계합니다.</p></div>
+          <div class="time-card"><div class="step">03</div><h3>시범 운영</h3><p>전자기기 사용처럼 변화가 큰 공약은 예비 시행으로 문제를 검토합니다.</p></div>
+          <div class="time-card"><div class="step">04</div><h3>진행 공개</h3><p>건의함과 공약 진행 상황을 학생들이 직접 확인할 수 있게 합니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section dark">
+      <div class="container">
+        <div style="font-size:44px;">✅</div>
+        <div class="final-title">작은 불편도 사소하게 넘기지 않겠습니다.</div>
+        <p class="final-text">학생들과 분리된 학생회가 아닌 학생들 사이에 있는 학생회를 이끌어가겠습니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const manifestoUrl = "https://docs.google.com/document/d/1qp-zQ8Z9aQL6Kz2HI0gnH6lF4n6_H7qJmsAG_0U5vbo/edit?usp=sharing";
+
+    const mainPledges = [
+      {
+        icon: "🎪", title: "솔빛오름제 반별 부스 운영", tag: "축제 개편",
+        problem: "축제가 장기자랑 중심으로 운영되어 참여하지 않는 학생들은 지루함을 느끼는 경우가 많았습니다.",
+        solution: "장기자랑의 불필요한 코너를 줄이고, 남은 시간을 반별 부스 운영에 배치해 모두가 참여하는 축제로 바꿉니다.",
+        action: "예산 600만 원 중 음향·조명 최대 400만 원을 제외하고, 남은 예산을 각 반 부스 준비비로 배부합니다.",
+        highlight: "16개 반 × 약 11만 원 지원 계획"
+      },
+      {
+        icon: "⏰", title: "3학년 점호시간 앞당기기", tag: "기숙사 생활 개선",
+        problem: "방 점호 폐지 이후 심야자습 이동이 늦어지고, 샤워나 개인 정비 시간이 부족해지는 문제가 생겼습니다.",
+        solution: "자습 종료 시간대에 맞춰 사람이 모두 모인 호실부터 빠르게 점호를 진행합니다.",
+        action: "점호를 기다리는 시간을 줄이고, 3학년의 심야자습·개인정비 시간을 현실적으로 확보합니다.",
+        highlight: "기다리는 점호에서 먼저 끝나는 점호로"
+      },
+      {
+        icon: "💻", title: "2자 전자기기 시범 운영 및 확대", tag: "학습권 확대",
+        problem: "수업 자료, 인강, 온라인 필기 등 학습 방식이 다양해졌지만 2자습 전자기기 제한으로 공부 방식이 좁아졌습니다.",
+        solution: "2자습에는 1자·8자와 같은 규칙으로 전자기기를 허용하되, 0자습은 아날로그 학습 시간으로 유지합니다.",
+        action: "2주 예비 시행 후 문제가 없으면 선생님들과 최종 논의하여 정식 도입을 추진합니다.",
+        highlight: "2주 시범 운영 → 검토 → 확대"
+      }
+    ];
+
+    const subPledges = [
+      {
+        icon: "🪑", title: "학습실 스탠딩 책상 확대",
+        problem: "학급별 스탠딩 책상 수와 관리 방식이 달라 이용에 불편이 있었습니다.",
+        solution: "학급별 4개 비치를 목표로 하고, 사용 시간과 명부 작성 기준을 통일합니다.",
+        action: "30분 사용, 자습시간 1회 이용 원칙, 미사용 시 재이용 가능 방식으로 운영합니다."
+      },
+      {
+        icon: "☕", title: "북카페 담요 비치",
+        problem: "냉방기기와 창문 개방으로 북카페에서 추위를 느끼는 학생들이 있었습니다.",
+        solution: "5·6·7층 북카페마다 담요 5개를 비치합니다.",
+        action: "명부 작성 후 30분 사용, 학생임원이 주 1회 수거해 세탁합니다."
+      },
+      {
+        icon: "🛡", title: "기숙사 내 규칙 개편",
+        problem: "기숙사 취식, 정리정돈, 체크 기준이 모호하고 사감 선생님마다 적용 차이가 있었습니다.",
+        solution: "남녀 기숙사와 선생님별 차이를 줄이고, 명확하고 통일된 기준을 마련합니다.",
+        action: "온라인·오프라인 공지를 통해 누구나 확인 가능한 규칙으로 재정비합니다."
+      },
+      {
+        icon: "💬", title: "온라인 건의함 진행상황 공개",
+        problem: "건의를 넣어도 처리 단계가 보이지 않아 학생들이 변화를 체감하기 어려웠습니다.",
+        solution: "누락·학생회 회의·선생님 논의·검토·완료 등 단계별 상태를 공개합니다.",
+        action: "구글폼으로 접수하고 스프레드시트에 진행 현황을 업데이트합니다. 비공개 요청도 가능하게 합니다."
+      },
+      {
+        icon: "🧳", title: "캐리어 보관장소 확대",
+        problem: "캐리어가 학습실 앞과 교실 주변에 몰려 통행을 방해했습니다.",
+        solution: "각 층 솔브릿지 기둥 옆 공간을 캐리어 보관 구역으로 지정합니다.",
+        action: "노란 테이프로 보관선을 표시하고, 과밀집된 캐리어는 지정 구역으로 옮기도록 안내합니다."
+      }
+    ];
+
+    function openPledgeSite() {
+      document.getElementById("entrance").classList.add("hidden");
+      document.getElementById("pledgeSite").classList.remove("hidden");
+      window.scrollTo(0, 0);
+      renderPledges();
+    }
+
+    function goHome() {
+      document.getElementById("pledgeSite").classList.add("hidden");
+      document.getElementById("entrance").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function openManifesto() {
+      const win = window.open(manifestoUrl, "_blank", "noopener,noreferrer");
+      if (!win) window.location.href = manifestoUrl;
+    }
+
+    function cardHTML(p) {
+      return `
+        <article class="pledge-card" data-search="${(p.title + " " + p.problem + " " + p.solution + " " + p.action).toLowerCase()}">
+          <div class="pledge-head">
+            <div class="pledge-icon">${p.icon}</div>
+            <div>
+              ${p.tag ? `<span class="badge soft-badge" style="font-size:12px;padding:6px 9px;">${p.tag}</span>` : ""}
+              <h3 style="${p.tag ? "margin-top:8px;" : ""}">${p.title}</h3>
+            </div>
+          </div>
+          ${p.highlight ? `<div class="highlight">${p.highlight}</div>` : ""}
+          <div class="pledge-part"><strong>문제점</strong>${p.problem}</div>
+          <div class="pledge-part"><strong>해결방안</strong>${p.solution}</div>
+          <div class="pledge-part"><strong>실행방식</strong>${p.action}</div>
+        </article>`;
+    }
+
+    function renderPledges() {
+      const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+      const content = document.getElementById("pledgeContent");
+      const all = [...mainPledges, ...subPledges];
+
+      if (q) {
+        const filtered = all.filter(p => (p.title + " " + p.problem + " " + p.solution + " " + p.action).toLowerCase().includes(q));
+        content.innerHTML = filtered.length
+          ? `<div class="pledge-grid three">${filtered.map(cardHTML).join("")}</div>`
+          : `<div class="pledge-card" style="text-align:center;color:#64748b;font-weight:900;">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      content.innerHTML = `
+        <div class="label-title">✅ 주요공약</div>
+        <div class="pledge-grid three">${mainPledges.map(cardHTML).join("")}</div>
+        <div class="label-title">📋 기타공약</div>
+        <div class="pledge-grid three">${subPledges.map(cardHTML).join("")}</div>
+      `;
+    }
+
+    renderPledges();
+  </script>
+</body>
+</html>
